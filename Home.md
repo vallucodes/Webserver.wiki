@@ -3,7 +3,7 @@ Welcome to the webserver wiki!
 
 ## Person 1 – Server Core & I/O (Socket + Multiplexing)
 
-Responsibilities:
+### Responsibilities:
 
 Open and manage listening sockets (multiple ports).
 
@@ -15,15 +15,9 @@ Enforce non-blocking behavior and prevent hangs.
 
 Handle timeouts and client disconnections.
 
-Why smart:
-
-All I/O logic is in one place; no one else touches raw sockets.
-
-Makes debugging easier when testing with multiple clients.
-
 ## Person 2 – HTTP Request & Config Parser
 
-Responsibilities:
+### Responsibilities:
 
 Parse HTTP requests (request line, headers, body).
 
@@ -41,15 +35,9 @@ Error pages, body size limits
 
 Keep request objects that other modules can use.
 
-Why smart:
-
-All request understanding is centralized.
-
-Configuration parsing is separate from I/O and response generation.
-
 ## Person 3 – Response Builder, Static & CGI Handling
 
-Responsibilities:
+### Responsibilities:
 
 Build HTTP responses: status line, headers, body.
 
@@ -63,13 +51,6 @@ Handle file uploads and saving to correct locations.
 
 Support redirection and directory listing.
 
-Why smart:
-
-All outgoing data logic is in one place; response formatting is unified.
-
-CGI and uploads are contained, so parsing and I/O remain clean.
-
-
 
 ## Week 1 – MVP / Core Setup
 
@@ -81,7 +62,7 @@ Person 3: Basic response builder (hardcoded responses, simple static file).
 
 Goal: Browser/curl can GET a static page.
 
-Week 2 – Routing & HTTP Compliance
+## Week 2 – Routing & HTTP Compliance
 
 Person 2: Config file parser, route mapping, allowed methods.
 
