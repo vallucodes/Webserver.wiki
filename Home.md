@@ -57,40 +57,38 @@ Support redirection and directory listing.
 
 ## Week 1 – MVP / Core Setup
 
-Person 1: Socket setup, non-blocking I/O, poll loop.
+Vlad: Socket setup, non-blocking I/O, poll loop.
 
-Person 2: Basic request parsing (request line, headers).
+Laurens: Basic request parsing (request line, headers).
 
-Person 3: Basic response builder (hardcoded responses, simple static file).
+Ilia: Basic response builder (hardcoded responses, simple static file).
 
 Goal: Browser/curl can GET a static page.
 
 ## Week 2 – Routing & HTTP Compliance
 
-Person 2: Config file parser, route mapping, allowed methods.
+Laurens: Config file parser, route mapping, allowed methods.
 
-Person 3: Static file serving, error pages, directory listing.
+Ilia: Static file serving, error pages, directory listing.
 
-Person 1: Refining multi-client support.
+Vlad: Refining multi-client support.
 
 Goal: GET requests work for multiple routes and ports; proper HTTP codes.
 
 ## Week 3 – CGI, POST, DELETE, Uploads
 
-Person 3: Implement CGI, file uploads, POST handling, DELETE method.
+Ilia: Implement CGI, file uploads, POST handling, DELETE method.
 
-Person 2: Ensure parser handles POST bodies and chunked requests.
+Laurens: Ensure parser handles POST bodies and chunked requests.
 
-Person 1: Ensure server remains non-blocking under load.
+Vlad: Ensure server remains non-blocking under load.
 
 Goal: Dynamic content works, uploads handled, multi-client stable.
 
 ## Week 4 – Testing & Bonus Features
 
-Add cookies/session management (Person 2 + 3).
-
-Handle multiple CGI (Person 3).
-
 Integration testing, edge cases, stress tests.
 
-Goal: Fully functional server with optional bonuses, ready for evaluation.
+Add cookies/session management. BONUS
+
+Handle multiple CGI. BONUS
