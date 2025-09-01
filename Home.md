@@ -2,7 +2,7 @@ Welcome to the webserver wiki!
 
 # Task division
 
-## Person 1 – Server Core & I/O (Socket + Multiplexing)
+## Vlad – Server Core & I/O (Socket + Multiplexing)
 
 ### Responsibilities:
 
@@ -16,7 +16,7 @@ Enforce non-blocking behavior and prevent hangs.
 
 Handle timeouts and client disconnections.
 
-## Person 2 – HTTP Request & Config Parser
+## Laurens – HTTP Request & Config Parser
 
 ### Responsibilities:
 
@@ -36,7 +36,7 @@ Error pages, body size limits
 
 Keep request objects that other modules can use.
 
-## Person 3 – Response Builder, Static & CGI Handling
+## Ilia – Response Builder, Static & CGI Handling
 
 ### Responsibilities:
 
