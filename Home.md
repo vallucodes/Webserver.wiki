@@ -1,5 +1,6 @@
 Welcome to the webserver wiki!
 
+# Task division
 
 ## Person 1 – Server Core & I/O (Socket + Multiplexing)
 
@@ -51,6 +52,8 @@ Handle file uploads and saving to correct locations.
 
 Support redirection and directory listing.
 
+
+# Timeline
 
 ## Week 1 – MVP / Core Setup
 
