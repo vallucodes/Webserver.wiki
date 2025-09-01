@@ -94,3 +94,4 @@ Add cookies/session management. BONUS
 Handle multiple CGI. BONUS
 
 https://github.com/cclaude42/webserv/blob/master/srcs/webserv.cpp
+https://github.com/waltergcc/42-webserv/tree/main
