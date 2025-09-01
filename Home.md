@@ -57,31 +57,31 @@ Support redirection and directory listing.
 
 ## Week 1 – MVP / Core Setup
 
-Vlad: Socket setup, non-blocking I/O, poll loop.
+**Vlad**: Socket setup, non-blocking I/O, poll loop.
 
-Laurens: Basic request parsing (request line, headers).
+**Laurens**: Basic request parsing (request line, headers).
 
-Ilia: Basic response builder (hardcoded responses, simple static file).
+**Ilia**: Basic response builder (hardcoded responses, simple static file).
 
 Goal: Browser/curl can GET a static page.
 
 ## Week 2 – Routing & HTTP Compliance
 
-Laurens: Config file parser, route mapping, allowed methods.
+**Laurens**: Config file parser, route mapping, allowed methods.
 
-Ilia: Static file serving, error pages, directory listing.
+**Ilia**: Static file serving, error pages, directory listing.
 
-Vlad: Refining multi-client support.
+**Vlad**: Refining multi-client support.
 
 Goal: GET requests work for multiple routes and ports; proper HTTP codes.
 
 ## Week 3 – CGI, POST, DELETE, Uploads
 
-Ilia: Implement CGI, file uploads, POST handling, DELETE method.
+**Ilia**: Implement CGI, file uploads, POST handling, DELETE method.
 
-Laurens: Ensure parser handles POST bodies and chunked requests.
+**Laurens**: Ensure parser handles POST bodies and chunked requests.
 
-Vlad: Ensure server remains non-blocking under load.
+**Vlad**: Ensure server remains non-blocking under load.
 
 Goal: Dynamic content works, uploads handled, multi-client stable.
 
