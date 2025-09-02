@@ -38,6 +38,12 @@ Keep request objects that other modules can use.
 
 ## Ilia – Response Builder, Static & CGI Handling
 
+## Must:
+- serve a fully static website
+- at least GET, POST, and DELETE methods
+- CGI Common Gateway Interface ??
+- 
+
 ### Responsibilities:
 
 Build HTTP responses: status line, headers, body.
