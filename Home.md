@@ -102,3 +102,6 @@ Handle multiple CGI. BONUS
 https://github.com/cclaude42/webserv/blob/master/srcs/webserv.cpp
 
 https://github.com/waltergcc/42-webserv/tree/main
+
+Example of server log information in picture:
+https://github.com/Kaydooo/Webserv_42?tab=readme-ov-file
