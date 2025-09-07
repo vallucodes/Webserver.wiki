@@ -23,6 +23,9 @@ Router router;
 The configuration file is expected to contain lines in the format location <path> <method> (e.g., location /api GET).
 Use the following template for adding routes:
 ```cpp
+//Retrieve path and method form config file and send them as argument to addRouter()
+std::string path, method;
+
 // Use addRoute() method
 router.addRoute(method, path, [path, method](const Request& req, Response& res) {
     (void)req; (void)path; (void)method; // Silence compiler warnings for unused variables
