@@ -3,6 +3,20 @@
 ### Overview
 The `post` function handles HTTP POST requests for file uploads in a web server, processing multipart/form-data requests to extract and save uploaded files. It validates the request, extracts the file content, and saves it to the server, returning appropriate HTML responses for success or failure.
 
+### Understanding Multipart/Form-Data
+
+#### Overview
+`multipart/form-data` is an HTTP content type used in POST requests to send complex data, such as text fields and binary files (e.g., images, documents), from a client to a server. It is commonly used in web forms for file uploads, allowing multiple fields and files to be sent in a single request.
+
+#### Structure
+A `multipart/form-data` request consists of:
+- **Content-Type Header**: Specifies `multipart/form-data` and a unique `boundary` string (e.g., `multipart/form-data; boundary=----WebKitFormBoundaryXYZ`).
+- **Request Body**: Divided into parts, each separated by the boundary string. Each part includes:
+  - Headers (e.g., `Content-Disposition`, `Content-Type`) describing the data.
+  - Content (e.g., text or file data), separated from headers by `\r\n\r\n`.
+- The boundary is prefixed with `--` for each part and ends with `--` for the final part.
+
+
 ### Request example
 ```cpp
 POST /upload HTTP/1.1
@@ -20,6 +34,7 @@ Content-Type: text/plain
 [File content here]
 ------WebKitFormBoundaryXYZ--
 ```
+
 ### The function
 ```cpp
 void post(const Request& req, Response& res) {
