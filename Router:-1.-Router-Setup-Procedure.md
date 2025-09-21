@@ -26,7 +26,7 @@ _router.setupRouter(_configs);
 std::vector<Server> _configs;
 ```
 
-## 4. Server class:
+## 3. Server class:
 The `Server` class represents a web server instance, which listens for incoming HTTP requests and handles them based on its configuration and associated Location blocks.
 
 ```cpp
@@ -45,7 +45,7 @@ public:
 ...
 };
 ```
-## 3. `Location `structure:
+## 4. `Location `structure:
 The `Location `struct represents a specific location (or route) on the server, such as a URL path (e.g., /, /api, or /images). It defines how the server handles requests to that path.
 ```cpp
 struct Location
@@ -60,7 +60,7 @@ struct Location
     std::string return_url;                  // URL for redirection
 };
 ```
-## 4. Routes variable:
+## 5. Routes variable:
 This declares a nested `std::map` data structure with three levels of key-value mappings, where the innermost value is of type Handler.
 ```cpp
 std::map<std::string, std::map<std::string, std::map<std::string, Handler>>> _routes;
@@ -85,7 +85,7 @@ Keys are unique and sorted (in this case, std::string keys are sorted lexicograp
 
 Lookup time is logarithmic (O(log n)).
 
-## 5. `setupRouter()` method:
+## 6. `setupRouter()` method:
 ```cpp
 void Router::setupRouter(const std::vector<Server>& configs);
 ```
