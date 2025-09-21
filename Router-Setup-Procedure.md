@@ -150,6 +150,12 @@ for (const auto& method : location.allowed_methods) {
         }
         // Register the route in the routing table
             addRoute(server.getName(), method, location_path, handler);
+            }
+        }
+    }
+    // ...
+}
+
 ```
 
 
