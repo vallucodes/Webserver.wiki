@@ -43,7 +43,7 @@ public:
 ...
 };
 ```
-#### Location structure: > _locations;
+#### Location structure:
 ```cpp
 struct Location
 {
