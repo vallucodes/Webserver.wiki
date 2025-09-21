@@ -21,13 +21,13 @@ _router.setupRouter(_configs);
 ```
 
 ### 2. Cofigs Structure
-_configs is a list of Server structures
+`_configs` is a list of Server structures
 ```cpp
 std::vector<Server> _configs;
 ```
 
 #### Server class:
-The Server class represents a web server instance, which listens for incoming HTTP requests and handles them based on its configuration and associated Location blocks.
+The `Server` class represents a web server instance, which listens for incoming HTTP requests and handles them based on its configuration and associated Location blocks.
 
 ```cpp
 class Server {
@@ -45,8 +45,8 @@ public:
 ...
 };
 ```
-#### Location structure:
-The Location struct represents a specific location (or route) on the server, such as a URL path (e.g., /, /api, or /images). It defines how the server handles requests to that path.
+#### `Location `structure:
+The `Location `struct represents a specific location (or route) on the server, such as a URL path (e.g., /, /api, or /images). It defines how the server handles requests to that path.
 ```cpp
 struct Location
 {
@@ -61,11 +61,11 @@ struct Location
 };
 ```
 ### 3. Routes variable:
-This declares a nested std::map data structure with three levels of key-value mappings, where the innermost value is of type Handler.
+This declares a nested `std::map` data structure with three levels of key-value mappings, where the innermost value is of type Handler.
 ```cpp
 std::map<std::string, std::map<std::string, std::map<std::string, Handler>>> _routes;
 ```
-The _routes variable can be visualized as:
+The `_routes` variable can be visualized as:
 
 ```bash
 _routes
@@ -79,10 +79,13 @@ _routes
 │   ├── "/data" (path)
 │   │   ├── "GET" → Handler (function/class to handle GET /data)
 ```
-std::map is a sorted associative container that stores key-value pairs.
+`std::map` is a sorted associative container that stores key-value pairs.
+
+Keys are unique and sorted (in this case, std::string keys are sorted lexicographically).
+
 Lookup time is logarithmic (O(log n)).
 
-### 3. setupRouter() method:
+### 3. `setupRouter()` method:
 ```cpp
 void Router::setupRouter(const std::vector<Server>& configs)
 ```
