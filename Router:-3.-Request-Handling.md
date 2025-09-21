@@ -41,6 +41,10 @@ This design separates concerns:
 * **`RequestProcessor`** handles execution and fallback, likely including file serving, CGI, redirects, etc.
 
 ## 3. Find the appropriate handler
+```cpp
+const Router::Handler* Router::findHandler(const std::string& server_name, const std::string& method, const std::string& path);
+```
+
 This const method searches the nested `_routes` map for a` Handler*` matching the given `server_name`, `method`, and `path`. It prioritizes matches as follows:
 * **Exact Path Match** (highest priority): 
 * * Checks `_routes[server_name][path][method]` directly; returns the handler pointer if found.
@@ -51,11 +55,10 @@ This const method searches the nested `_routes` map for a` Handler*` matching th
 * * Prefix Match (e.g., route "`/uploads`" matches `/uploads/file.txt`): Checks if path starts with the route path, with trailing `/` handling; prioritizes longer prefixes.
 * * Tracks the "best" match by length; extension matches outrank prefixes.
 
-Returns the handler pointer (address of the map's value) or `nullptr` if no match. Used in `handleRequest` for routing decisions, supporting flexible patterns like CGI extensions (.php) or directories (/api/).  
+Returns the handler pointer (address of the map's value) or `nullptr` if no match.  
+Used in `handleRequest` for routing decisions, supporting flexible patterns like CGI extensions (.php) or directories (/api/).  
 **Efficiency:** `O(log n)` for exact lookup + `O(m log k)` for iteration (m = paths, k = methods), suitable for small route sets.
-```cpp
-const Router::Handler* Router::findHandler(const std::string& server_name, const std::string& method, const std::string& path);
-```
+
 
 ## 4. Find the matching location configuration
 ```cpp
