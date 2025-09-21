@@ -121,5 +121,35 @@ void Router::setupRouter(const std::vector<Server>& configs) {
 }
 ```
 
+The core of the routing logic, determining how HTTP requests to a specific server and URL path are handled based on the HTTP method and Location configuration.
+```cpp
+// Register routes for each allowed HTTP method in this location
+for (const auto& method : location.allowed_methods) {
+    // Choose the appropriate handler based on location configuration and method
+    Handler handler;
+
+    // Handler selection logic based on location properties:
+
+    if (!location.return_url.empty()) {
+        // Redirect location: return_url is configured
+        // Use redirect handler for all HTTP methods
+        handler = redirect;
+        } else if (!location.cgi_path.empty() && !location.cgi_ext.empty()) {
+            // CGI location: Both CGI path and extension are configured
+            // Use CGI handler for script execution (supports any HTTP method)
+            handler = cgi;
+        } else if (method == "POST" && !location.upload_path.empty()) {
+            // POST request to upload location: Handle file uploads
+            handler = post;
+        } else if (method == "DELETE" && !location.upload_path.empty()) {
+            // DELETE request from upload location: Handle file deletions
+            handler = del;
+        } else {
+            // Default handler for other methods or configurations
+            handler = get;
+        }
+        // Register the route in the routing table
+            addRoute(server.getName(), method, location_path, handler);
+```
 
 
