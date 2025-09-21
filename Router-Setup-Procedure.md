@@ -60,5 +60,32 @@ struct Location
     std::string return_url;                  // URL for redirection
 };
 ```
+### 3. Routes variable:
+This declares a nested std::map data structure with three levels of key-value mappings, where the innermost value is of type Handler.
+```cpp
+std::map<std::string, std::map<std::string, std::map<std::string, Handler>>> _routes;
+```
+The _routes variable can be visualized as:
+
+```bash
+_routes
+├── "example.com" (server name)
+│   ├── "/users" (path)
+│   │   ├── "GET" → Handler (function/class to handle GET /users)
+│   │   ├── "POST" → Handler (function/class to handle POST /users)
+│   ├── "/login" (path)
+│   │   ├── "POST" → Handler (function/class to handle POST /login)
+├── "api.example.com" (server name)
+│   ├── "/data" (path)
+│   │   ├── "GET" → Handler (function/class to handle GET /data)
+```
+std::map is a sorted associative container that stores key-value pairs.
+Lookup time is logarithmic (O(log n)).
+
+### 3. setupRouter() method:
+```cpp
+void Router::setupRouter(const std::vector<Server>& configs)
+```
+
 
 
