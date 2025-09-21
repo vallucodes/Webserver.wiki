@@ -26,7 +26,7 @@ _router.setupRouter(_configs);
 std::vector<Server> _configs;
 ```
 
-### 2. Server class:
+## 4. Server class:
 The `Server` class represents a web server instance, which listens for incoming HTTP requests and handles them based on its configuration and associated Location blocks.
 
 ```cpp
