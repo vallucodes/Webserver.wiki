@@ -14,3 +14,23 @@ void	Cluster::processReceivedData(size_t& i, const char* buffer, int bytes) {
     }
 }    
 ```
+## 2. Request Handling in General
+```cpp
+void Router::handleRequest(const Server& server, const Request& req, Response& res) const {
+    // Extract method and path from the request
+    std::string_view method_view = req.getMethod();
+    std::string_view path_view = req.getPath();
+
+    std::string method(method_view);
+    std::string path(path_view);
+
+    // Find the appropriate handler for this request
+    const Handler* handler = findHandler(server.getName(), method, path);
+
+    // Find the matching location configuration for this request
+    const Location* location = findLocation(server, path);
+
+    // Delegate to RequestProcessor for execution and fallback handling
+    _requestProcessor.processRequest(server, req, handler, res, location);
+}
+```
