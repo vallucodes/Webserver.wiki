@@ -101,6 +101,25 @@ void Router::setupRouter(const std::vector<Server>& configs) {
     }
 }
 ```
+Process each location block in the server configuration.
+```cpp
+void Router::setupRouter(const std::vector<Server>& configs) {
+    _routes.clear();
+    for (const auto& server : configs) {
+        for (const auto& location : server.getLocations()) {
+            std::string location_path = location.location;
+            for (const auto& method : location.allowed_methods) { // <--- Process a location block
+                // Process HTTP methods and assign handlers
+                Handler handler;
+                // ...
+                addRoute(server.getName(), method, location_path, handler);
+                // ...
+            }
+        }
+    }
+    // ...
+}
+```
 
 
 
