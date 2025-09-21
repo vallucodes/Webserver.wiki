@@ -13,7 +13,8 @@ Level 2: Key = `path` (e.g., "/api"), Value = map of methods.
 Level 3: Key = `method` (e.g., "GET"), Value = Handler.  
 
 ## Efficiency:
-O(log n) time per level (three levels, so ~O(3 log n)), where n is the number of servers/paths/methods.
+`std::move(handler)` moves the handler into the map instead of copying it. This is efficient for expensive objects like lambdas or `std::function` (avoids deep copies). Since handler is passed by value, it's already a copy, but moving transfers ownership cheaply.  
+**`O(log n)`** time per level (three levels, so **`~O(3 log n)`**), where n is the number of servers/paths/methods.
 
 
 
