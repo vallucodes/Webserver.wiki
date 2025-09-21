@@ -15,6 +15,7 @@ void	Cluster::processReceivedData(size_t& i, const char* buffer, int bytes) {
 }    
 ```
 ## 2. Request Handling in General
+**`handleRequest()`** method is the entry point for processing an HTTP request in the `Router` class, called from `Cluster::processReceivedData` when a complete request is ready.
 ```cpp
 void Router::handleRequest(const Server& server, const Request& req, Response& res) const {
     // Extract method and path from the request
@@ -33,4 +34,16 @@ void Router::handleRequest(const Server& server, const Request& req, Response& r
     // Delegate to RequestProcessor for execution and fallback handling
     _requestProcessor.processRequest(server, req, handler, res, location);
 }
+```
+This design separates concerns:
+
+* **`Router`** handles routing logic (finding handlers and locations).
+* **`RequestProcessor`** handles execution and fallback, likely including file serving, CGI, redirects, etc.
+
+## 3. Find the appropriate handler
+```cpp
+```
+
+## 4. Find the matching location configuration
+```cpp
 ```
