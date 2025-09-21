@@ -87,7 +87,19 @@ Lookup time is logarithmic (O(log n)).
 
 ### 3. `setupRouter()` method:
 ```cpp
-void Router::setupRouter(const std::vector<Server>& configs)
+void Router::setupRouter(const std::vector<Server>& configs);
+```
+The loop iterates through each Server object in the configs vector to process its configuration and set up routing rules for the web server using `addRoute()` method.
+```cpp
+void Router::setupRouter(const std::vector<Server>& configs) {
+    // ...
+    for (const auto& server : configs) {
+        // Process each server configuration
+        // ...
+        // Register the route in the routing table
+        addRoute(server.getName(), method, location_path, handler);
+    }
+}
 ```
 
 
