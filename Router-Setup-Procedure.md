@@ -85,7 +85,7 @@ Keys are unique and sorted (in this case, std::string keys are sorted lexicograp
 
 Lookup time is logarithmic (O(log n)).
 
-### 3. `setupRouter()` method:
+### 4. `setupRouter()` method:
 ```cpp
 void Router::setupRouter(const std::vector<Server>& configs);
 ```
