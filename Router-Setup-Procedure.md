@@ -21,12 +21,14 @@ _router.setupRouter(_configs);
 ```
 
 ### 2. Cofigs Structure
-_configs is a vector of Server structure
+_configs is a list of Server structures
 ```cpp
 std::vector<Server> _configs;
 ```
 
 #### Server class:
+The Server class represents a web server instance, which listens for incoming HTTP requests and handles them based on its configuration and associated Location blocks.
+
 ```cpp
 class Server {
 private:
@@ -44,6 +46,7 @@ public:
 };
 ```
 #### Location structure:
+The Location struct represents a specific location (or route) on the server, such as a URL path (e.g., /, /api, or /images). It defines how the server handles requests to that path.
 ```cpp
 struct Location
 {
