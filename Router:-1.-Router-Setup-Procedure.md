@@ -60,7 +60,7 @@ struct Location
     std::string return_url;                  // URL for redirection
 };
 ```
-## 5. Routes variable:
+## 5. Routes variable
 This declares a nested `std::map` data structure with three levels of key-value mappings, where the innermost value is of type Handler.
 ```cpp
 std::map<std::string, std::map<std::string, std::map<std::string, Handler>>> _routes;
