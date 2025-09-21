@@ -37,7 +37,9 @@ Error pages, body size limits
 Keep request objects that other modules can use.
 
 # Ilia – Response Builder, Static & CGI Handling
-## [Router: Docs](https://github.com/vallucodes/webserver/wiki/Router:-Docs)
+## [Router: 1. Router Setup Procedure](https://github.com/vallucodes/webserver/wiki/Router:-1.-Router-Setup-Procedure)
+## [Router: 2. Routes Registration](https://github.com/vallucodes/webserver/wiki/Router:-1.-Router-Setup-Procedure)
+## [Router: 3. Request Handling](https://github.com/vallucodes/webserver/wiki/Router:-1.-Router-Setup-Procedure)
 
 ## Must:
 - serve a fully static website
