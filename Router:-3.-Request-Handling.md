@@ -73,6 +73,6 @@ This const method finds the best-matching `Location` from a Server’s locations
   * Checks if `path` starts with `location.location`, ensuring proper / boundaries (e.g., `location_path` ends with `/` or `path` continues with `/`).
   * Tracks the longest matching prefix for specificity.
 
-**Returns **the Location pointer or nullptr if no match.
+**Returns** the Location pointer or nullptr if no match.
 Used in `handleRequest` to provide configuration (e.g., `return_url`, `cgi_path`) for request processing.  
 **Efficiency**: `O(n)` for iteration (n = locations), suitable for small location sets.
