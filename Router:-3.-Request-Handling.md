@@ -76,3 +76,9 @@ This const method finds the best-matching `Location` from a Server’s locations
 **Returns** the Location pointer or nullptr if no match.
 Used in `handleRequest` to provide configuration (e.g., `return_url`, `cgi_path`) for request processing.  
 **Efficiency**: `O(n)` for iteration (n = locations), suitable for small location sets.
+
+## 5. Request Procession
+```cpp
+_requestProcessor.processRequest(server, req, handler, res, location);
+```
+`RequestProcessor` mechanism was delegated by `Router` for execution and fallback handling.
