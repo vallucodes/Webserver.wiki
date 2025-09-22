@@ -47,13 +47,13 @@ const Router::Handler* Router::findHandler(const std::string& server_name, const
 
 This const method searches the nested `_routes` map for a` Handler*` matching the given `server_name`, `method`, and `path`. It prioritizes matches as follows:
 * **Exact Path Match** (highest priority): 
-* * Checks `_routes[server_name][path][method]` directly; returns the handler pointer if found.
+ * Checks `_routes[server_name][path][method]` directly; returns the handler pointer if found.
 * **Advanced Matching** (if no exact match):
-* * Iterates over all paths for the server.
-* * Skips paths without the requested method.
-* * Extension Match (e.g., route "`.py`" matches `/script.py`): Checks if path ends with the route path (e.g., `.py`); prioritizes longer extensions.
-* * Prefix Match (e.g., route "`/uploads`" matches `/uploads/file.txt`): Checks if path starts with the route path, with trailing `/` handling; prioritizes longer prefixes.
-* * Tracks the "best" match by length; extension matches outrank prefixes.
+  * Iterates over all paths for the server.
+  * Skips paths without the requested method.
+  * Extension Match (e.g., route "`.py`" matches `/script.py`): Checks if path ends with the route path (e.g., `.py`); prioritizes longer extensions.
+  * Prefix Match (e.g., route "`/uploads`" matches `/uploads/file.txt`): Checks if path starts with the route path, with trailing `/` handling; prioritizes longer prefixes.
+  * Tracks the "best" match by length; extension matches outrank prefixes.
 
 **Returns** the handler pointer (address of the map's value) or `nullptr` if no match.  
 Used in `handleRequest` for routing decisions, supporting flexible patterns like CGI extensions (.php) or directories (/api/).  
@@ -67,11 +67,11 @@ const Location* Router::findLocation(const Server& server, const std::string& pa
 This const method finds the best-matching `Location` from a Server’s locations vector for a given path. It prioritizes matches as follows:
 
 * **Exact Match** (highest priority):
-* * Checks if `location.location == path` directly; returns the * Location pointer immediately if found.
+  * Checks if `location.location == path` directly; returns the * Location pointer immediately if found.
 * **Prefix Match** (if no exact match):
-* * Iterates over all `Location` structs in `server.getLocations()`.
-* * Checks if `path` starts with `location.location`, ensuring proper / boundaries (e.g., `location_path` ends with `/` or `path` continues with `/`).
-* * Tracks the longest matching prefix for specificity.
+  * Iterates over all `Location` structs in `server.getLocations()`.
+  * Checks if `path` starts with `location.location`, ensuring proper / boundaries (e.g., `location_path` ends with `/` or `path` continues with `/`).
+  * Tracks the longest matching prefix for specificity.
 
 **Returns **the Location pointer or nullptr if no match.
 Used in `handleRequest` to provide configuration (e.g., `return_url`, `cgi_path`) for request processing.
