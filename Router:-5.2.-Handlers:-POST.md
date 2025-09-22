@@ -117,3 +117,22 @@ void post(const Request& req, Response& res, const Location* location) {
 * Sets res with status 200, redirect to `/upload.html`, and a success message; returns `500` on errors.
 
 **Efficiency:** O(n) for parsing and file I/O, where n is the body/file size.
+
+## 2. Notes
+**`std::ios::binary`:** A mode flag passed to the `std::ofstream` constructor, specifying that the file should be opened in binary mode (as opposed to text mode).
+
+**Binary Mode:** Ensures data is written exactly as provided, without transformations (e.g., no conversion of line endings like \n to \r\n on Windows). This is crucial for non-text files (e.g., images, PDFs) to prevent corruption.
+```cpp
+std::ofstream outFile(filePath, std::ios::binary);
+if (!outFile) {
+    router::utils::HttpResponseBuilder::setErrorResponse(res, http::INTERNAL_SERVER_ERROR_500);
+    return;
+}
+outFile.write(fileContent.c_str(), fileContent.length());
+outFile.close();
+```
+* Opens the file in binary mode.
+* Checks if the file was opened successfully (`if (!outFile)`).
+* Writes `fileContent` to the file and closes it.
+
+**Example:** For filePath = "`/var/www/uploads/image.jpg`", it creates/opens the file and writes the uploaded image data, ensuring binary fidelity.
