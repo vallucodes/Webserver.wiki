@@ -69,7 +69,7 @@ The revised `determineFilePath` function resolves the filesystem path for a requ
 bool handleDirectoryRequest(const std::string& dirPath, const std::string& requestPath,
                            const Location* location, Response& res)
 ```
-The handleDirectoryRequest function processes directory requests for GET:
+The `handleDirectoryRequest` function processes directory requests for GET:
 
 * Autoindex: If location->autoindex, serves an HTML directory listing.
 * Index Files: Tries location->index in dirPath, then globally, then default file (index.html).
@@ -82,7 +82,7 @@ The handleDirectoryRequest function processes directory requests for GET:
 ```cpp
 bool serveStaticFile(const std::string& filePath, Response& res);
 ```
-The serveStaticFile function serves a static file:
+The `serveStaticFile` function serves a static file:
 
 * Reads filePath content using `FileUtils::readFileToString`.
 * Determines MIME type with `getContentType`.
@@ -90,3 +90,16 @@ The serveStaticFile function serves a static file:
 * Returns `true` on success, `false` on errors (e.g., file not found).
 
 **Efficiency:** O(n) for file reading, where n is file size.
+
+### 2.4. getContentType()
+```cpp
+std::string FileUtils::getContentType(const std::string& filePath);
+```
+The `getContentType` function determines the MIME type for a file:
+
+* Extracts the file extension from `filePath` using `std::filesystem::path`.
+* Converts it to lowercase for case-insensitive matching.
+* Maps extensions to MIME types (e.g., `.html` → `text/html`, `.jpg` → `image/jpeg`).
+* Returns `application/octet-stream` for unknown extensions.
+
+**Efficiency:** O(n) for string operations, where n is the extension length.
