@@ -55,7 +55,7 @@ This const method searches the nested `_routes` map for a` Handler*` matching th
 * * Prefix Match (e.g., route "`/uploads`" matches `/uploads/file.txt`): Checks if path starts with the route path, with trailing `/` handling; prioritizes longer prefixes.
 * * Tracks the "best" match by length; extension matches outrank prefixes.
 
-Returns the handler pointer (address of the map's value) or `nullptr` if no match.  
+**Returns** the handler pointer (address of the map's value) or `nullptr` if no match.  
 Used in `handleRequest` for routing decisions, supporting flexible patterns like CGI extensions (.php) or directories (/api/).  
 **Efficiency:** `O(log n)` for exact lookup + `O(m log k)` for iteration (m = paths, k = methods), suitable for small route sets.
 
@@ -64,3 +64,15 @@ Used in `handleRequest` for routing decisions, supporting flexible patterns like
 ```cpp
 const Location* Router::findLocation(const Server& server, const std::string& path) const;
 ```
+This const method finds the best-matching `Location` from a Server’s locations vector for a given path. It prioritizes matches as follows:
+
+* **Exact Match** (highest priority):
+* * Checks if `location.location == path` directly; returns the * Location pointer immediately if found.
+* **Prefix Match** (if no exact match):
+* * Iterates over all `Location` structs in `server.getLocations()`.
+* * Checks if `path` starts with `location.location`, ensuring proper / boundaries (e.g., `location_path` ends with `/` or `path` continues with `/`).
+* * Tracks the longest matching prefix for specificity.
+
+**Returns **the Location pointer or nullptr if no match.
+Used in `handleRequest` to provide configuration (e.g., `return_url`, `cgi_path`) for request processing.
+**Efficiency**: `O(n)` for iteration (n = locations), suitable for small location sets.
