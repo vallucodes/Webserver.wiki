@@ -9,7 +9,7 @@ void RequestProcessor::processRequest(const Request& req,
 
     // Stage 1: Execute handler if available
     if (handler) {
-        if (executeHandler(handler, req, res, path, location)) {
+        if (executeHandler(handler, req, res, location)) {
             return;
         }
     }
@@ -23,11 +23,11 @@ void RequestProcessor::processRequest(const Request& req,
     router::utils::HttpResponseBuilder::setErrorResponse(res, http::NOT_FOUND_404);
 }
 ```
-### Stage 1: call `executeHandler(handler, req, res, path, location)`
+### Stage 1: call `executeHandler(handler, req, res, location)`
 ```cpp
 // Stage 1: Execute handler if available
 if (handler) {
-    if (executeHandler(handler, req, res, path, location)) {
+    if (executeHandler(handler, req, res, location)) {
         return;
     }
 }
