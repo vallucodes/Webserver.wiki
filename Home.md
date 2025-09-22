@@ -37,12 +37,12 @@ Error pages, body size limits
 Keep request objects that other modules can use.
 
 # Ilia – Response Builder, Static & CGI Handling
-## [Router: 1. Router Setup Procedure](https://github.com/vallucodes/webserver/wiki/Router:-1.-Router-Setup-Procedure)
-## [Router: 2. Routes Registration](https://github.com/vallucodes/webserver/wiki/Router:-2.-Routes-Registration)
-## [Router: 3. Request Handling](https://github.com/vallucodes/webserver/wiki/Router:-3.-Request-Handling)
-## [Router: 4. Request Processing Logic](https://github.com/vallucodes/webserver/wiki/Router:-4.-Request-Processing-Logic)
-## [Router: 5. Handlers](https://github.com/vallucodes/webserver/wiki/Router:-5.-Handlers)
-### [Router: 5.1. Handlers: GET](https://github.com/vallucodes/webserver/wiki/Router:-5.1.-Handlers:-GET)
+* ## [Router: 1. Router Setup Procedure](https://github.com/vallucodes/webserver/wiki/Router:-1.-Router-Setup-Procedure)
+* ## [Router: 2. Routes Registration](https://github.com/vallucodes/webserver/wiki/Router:-2.-Routes-Registration)
+* ## [Router: 3. Request Handling](https://github.com/vallucodes/webserver/wiki/Router:-3.-Request-Handling)
+* ## [Router: 4. Request Processing Logic](https://github.com/vallucodes/webserver/wiki/Router:-4.-Request-Processing-Logic)
+* ## [Router: 5. Handlers](https://github.com/vallucodes/webserver/wiki/Router:-5.-Handlers)
+  * ### [Router: 5.1. Handlers: GET](https://github.com/vallucodes/webserver/wiki/Router:-5.1.-Handlers:-GET)
 
 ## Must:
 - serve a fully static website
