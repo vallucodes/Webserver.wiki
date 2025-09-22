@@ -52,14 +52,28 @@ void get(const Request& req, Response& res, const Location* location) {
 **Efficiency:** O(1) for checks, plus I/O costs for file reading.
 
 ## 2. Helpers
+### 2.1. determineFilePath()
 ```cpp
 std::string determineFilePath(const std::string& requestPath);
-}
 ```
 The revised `determineFilePath` function resolves the filesystem path for a request:
 
-Returns `page::INDEX_HTML` for "`/`" or "`/index.html`".  
-Appends requestPath to `page::WWW` for other paths.  
-Used by the get handler for static file serving.  
+* Returns `page::INDEX_HTML` for "`/`" or "`/index.html`".  
+* Appends requestPath to `page::WWW` for other paths.  
+* Used by the get handler for static file serving.  
+
 **Efficiency:** O(n) for string operations, where n is the path length.
 
+### 2.2. handleDirectoryRequest()
+```cpp
+bool handleDirectoryRequest(const std::string& dirPath, const std::string& requestPath,
+                           const Location* location, Response& res)
+```
+The handleDirectoryRequest function processes directory requests for GET:
+
+* Autoindex: If location->autoindex, serves an HTML directory listing.
+* Index Files: Tries location->index in dirPath, then globally, then default file (index.html).
+* Success: Sets res with status 200, Content-Type, and content; returns true.
+* Failure: Returns false if no content is served.
+
+**Efficiency:** O(n) for file checks and I/O, where n is the number of default files or directory entries.
