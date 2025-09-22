@@ -3,13 +3,13 @@ The `RequestProcessor` handles the processing of HTTP requests by coordinating w
 
 ## 2. Three stages: The snippet focuses on the three stages of processing after path validation and normalization:
 ```cpp
-void RequestProcessor::processRequest(const Server& server, const Request& req,
+void RequestProcessor::processRequest(const Request& req,
                                      const Handler* handler, Response& res, const Location* location) const {
     // validation stage
 
     // Stage 1: Execute handler if available
     if (handler) {
-        if (executeHandler(handler, server, req, res, path, location)) {
+        if (executeHandler(handler, req, res, path, location)) {
             return;
         }
     }
@@ -23,11 +23,11 @@ void RequestProcessor::processRequest(const Server& server, const Request& req,
     router::utils::HttpResponseBuilder::setErrorResponse(res, http::NOT_FOUND_404);
 }
 ```
-### Stage 1: call `executeHandler(handler, server, req, res, path, location)`
+### Stage 1: call `executeHandler(handler, req, res, path, location)`
 ```cpp
 // Stage 1: Execute handler if available
 if (handler) {
-    if (executeHandler(handler, server, req, res, path, location)) {
+    if (executeHandler(handler, req, res, path, location)) {
         return;
     }
 }
