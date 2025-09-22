@@ -1,7 +1,65 @@
 ## 1. Overview
-```cpp
-void get(const Request& req, Response& res, const Location* location);
-```
 Serves static files (e.g., HTML, images) or directory listings for GET requests, using location->autoindex or index. 
 
 **Returns** 200 on success, 404/500 on errors.
+
+```cpp
+void get(const Request& req, Response& res, const Location* location) {
+  try {
+    // Extract and validate file path
+    std::string_view filePathView = req.getPath();
+    if (filePathView.empty()) {
+      router::utils::HttpResponseBuilder::setErrorResponse(res, http::NOT_FOUND_404);
+      return;
+    }
+
+    std::string requestPath = std::string(filePathView);
+    std::string filePath = determineFilePath(requestPath, location);
+
+    // Handle directory requests
+    if (std::filesystem::is_directory(filePath)) {
+      if (handleDirectoryRequest(filePath, requestPath, location, res)) {
+        return;
+      }
+      // No index file found and autoindex disabled
+      router::utils::HttpResponseBuilder::setErrorResponse(res, http::NOT_FOUND_404);
+      return;
+    }
+
+    // Serve static file
+    if (serveStaticFile(filePath, res)) {
+      return;
+    }
+
+    // File not found
+    router::utils::HttpResponseBuilder::setErrorResponse(res, http::NOT_FOUND_404);
+
+  } catch (const std::runtime_error&) {
+    router::utils::HttpResponseBuilder::setErrorResponse(res, http::NOT_FOUND_404);
+  } catch (const std::exception&) {
+    router::utils::HttpResponseBuilder::setErrorResponse(res, http::INTERNAL_SERVER_ERROR_500);
+  }
+}
+```
+### The `get handler` processes `GET` requests by:
+
+* Extracting and validating the request path.
+* Resolving the file path using `determineFilePath`.
+* Handling directories via `handleDirectoryRequest` (index file or autoindex listing).
+* Serving static files via `serveStaticFile` (status 200, content type, file content).
+* Returning `404` for invalid/missing files or `500` for errors.
+
+**Efficiency:** O(1) for checks, plus I/O costs for file reading.
+
+## 2. Helpers
+```cpp
+std::string determineFilePath(const std::string& requestPath);
+}
+```
+The revised `determineFilePath` function resolves the filesystem path for a request:
+
+Returns `page::INDEX_HTML` for "`/`" or "`/index.html`".  
+Appends requestPath to `page::WWW` for other paths.  
+Used by the get handler for static file serving.  
+**Efficiency:** O(n) for string operations, where n is the path length.
+
