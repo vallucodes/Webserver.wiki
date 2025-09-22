@@ -109,7 +109,7 @@ void post(const Request& req, Response& res, const Location* location) {
     }
 }
 ```
-The `post` handler processes POST file uploads:
+### The `post` handler processes POST file uploads:
 
 * Validates `location->upload_path` and` multipart/form-data` content type, returning `403/400` if invalid.
 * Extracts `filename` and `content` from the multipart body, ensuring size ≤ 1MB (`413` if too large).
