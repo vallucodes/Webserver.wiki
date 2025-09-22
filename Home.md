@@ -43,6 +43,7 @@ Keep request objects that other modules can use.
 * ## [Router: 4. Request Processing Logic](https://github.com/vallucodes/webserver/wiki/Router:-4.-Request-Processing-Logic)
 * ## [Router: 5. Handlers](https://github.com/vallucodes/webserver/wiki/Router:-5.-Handlers)
   * ### [Router: 5.1. Handlers: GET](https://github.com/vallucodes/webserver/wiki/Router:-5.1.-Handlers:-GET)
+  * ### [Router: 5.2. Handlers: POST](https://github.com/vallucodes/webserver/wiki/Router:-5.2.-Handlers:-POST)
 
 ## Must:
 - serve a fully static website
