@@ -41,6 +41,7 @@ Keep request objects that other modules can use.
 ## [Router: 2. Routes Registration](https://github.com/vallucodes/webserver/wiki/Router:-2.-Routes-Registration)
 ## [Router: 3. Request Handling](https://github.com/vallucodes/webserver/wiki/Router:-3.-Request-Handling)
 ## [Router: 4. Request Processing Logic](https://github.com/vallucodes/webserver/wiki/Router:-4.-Request-Processing-Logic)
+## [Router: 5. Handlers](https://github.com/vallucodes/webserver/wiki/Router:-5.-Handlers)
 
 ## Must:
 - serve a fully static website
