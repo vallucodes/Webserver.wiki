@@ -73,7 +73,20 @@ The handleDirectoryRequest function processes directory requests for GET:
 
 * Autoindex: If location->autoindex, serves an HTML directory listing.
 * Index Files: Tries location->index in dirPath, then globally, then default file (index.html).
-* Success: Sets res with status 200, Content-Type, and content; returns true.
-* Failure: Returns false if no content is served.
+* Success: Sets res with status 200, Content-Type, and content; returns `true`.
+* Failure: Returns `false` if no content is served.
 
 **Efficiency:** O(n) for file checks and I/O, where n is the number of default files or directory entries.
+
+### 2.3. serveStaticFile()
+```cpp
+bool serveStaticFile(const std::string& filePath, Response& res);
+```
+The serveStaticFile function serves a static file:
+
+* Reads filePath content using `FileUtils::readFileToString`.
+* Determines MIME type with `getContentType`.
+* Sets res with status 200, content type, and file content via `HttpResponseBuilder`.
+* Returns `true` on success, `false` on errors (e.g., file not found).
+
+**Efficiency:** O(n) for file reading, where n is file size.
