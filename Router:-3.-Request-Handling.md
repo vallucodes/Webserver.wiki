@@ -62,4 +62,5 @@ Used in `handleRequest` for routing decisions, supporting flexible patterns like
 
 ## 4. Find the matching location configuration
 ```cpp
+const Location* Router::findLocation(const Server& server, const std::string& path) const;
 ```
