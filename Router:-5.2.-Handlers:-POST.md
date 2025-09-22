@@ -1,4 +1,6 @@
 ## 1. Overview
+The `post` handler processes HTTP POST requests for file uploads in a web server, handling `multipart/form-data` requests to save files to a configured directory. It validates the request, extracts the uploaded file, saves it, and redirects the client with a success message.
+
 ```cpp
 void post(const Request& req, Response& res, const Location* location) {
     try {
